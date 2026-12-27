@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Vinylstudio · Сравнение вариантов</title><link rel="stylesheet" href="compare.css"><script defer src="compare.js"></script>
+</head>
+<body><nav aria-label="Сравнить варианты">
+<div class="choices"><button aria-controls="a" aria-pressed="true">А · По ТЗ</button><button aria-controls="b" aria-pressed="false">Б · Наш вариант</button></div>
+<select id="screen" aria-label="Экран для сравнения"><option value="other" disabled>Выберите экран</option></select><button id="reset" title="Одинаковые товары и доставка в обеих корзинах">Пример Р17</button>
+</nav>
+<iframe title="А · По ТЗ" id="a"></iframe>
+<iframe hidden title="Б · Наш вариант" id="b"></iframe>
+<dialog aria-labelledby="question"><h2 id="question">Вернуть пример Р17?</h2><p>В обеих корзинах появятся три товара и доставка, как на макете. Введённые данные формы очистятся.</p><form method="dialog"><button value="cancel">Отмена</button><button value="yes">Вернуть пример</button></form></dialog>
+</body></html>
