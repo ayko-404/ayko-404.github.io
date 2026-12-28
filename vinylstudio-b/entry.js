@@ -1,11 +1,11 @@
 const shop=document.querySelector('iframe')
-const sections={offers:'.shop-offers',categories:'#shop-categories'}
+const sections={offers:'.shop-offers',categories:'#shop-categories',quick:'.shop-tasks'}
 const path=()=>location.hash.slice(1)||(location.hash?'cart':'catalog')
 function openShop(){
  const route=path()
  const hash=route==='cart'?'':'#'+(Object.hasOwn(sections,route)?'catalog':route)
  if(!shop.hasAttribute('src')){
-  shop.src='store.html?v=categories-1'+hash
+  shop.src='store.html?v=quick-1'+hash
   return
  }
  const win=shop.contentWindow
