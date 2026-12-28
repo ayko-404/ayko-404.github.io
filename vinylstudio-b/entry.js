@@ -1,10 +1,11 @@
 const shop=document.querySelector('iframe')
+const sections={offers:'.shop-offers',categories:'#shop-categories'}
 const path=()=>location.hash.slice(1)||(location.hash?'cart':'catalog')
 function openShop(){
  const route=path()
- const hash=route==='cart'?'':'#'+(route==='offers'?'catalog':route)
+ const hash=route==='cart'?'':'#'+(Object.hasOwn(sections,route)?'catalog':route)
  if(!shop.hasAttribute('src')){
-  shop.src='store.html'+hash
+  shop.src='store.html?v=categories-1'+hash
   return
  }
  const win=shop.contentWindow
@@ -14,8 +15,8 @@ function openShop(){
 function reflect(){
  const win=shop.contentWindow,doc=shop.contentDocument
  const route=win.location.hash.slice(1)||'cart'
- if(route==='catalog'&&path()==='offers'){
-  doc.fonts.ready.then(()=>requestAnimationFrame(()=>doc.querySelector('.shop-offers')?.scrollIntoView({block:'start',behavior:'instant'})))
+ if(route==='catalog'&&Object.hasOwn(sections,path())){
+  doc.fonts.ready.then(()=>requestAnimationFrame(()=>doc.querySelector(sections[path()])?.scrollIntoView({block:'start',behavior:'instant'})))
   return
  }
  const url=location.pathname+location.search+(route==='catalog'?'':'#'+route)
