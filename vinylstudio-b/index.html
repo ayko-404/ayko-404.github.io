@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3v7l4I+5ZYZ9sqLmAGIMERqO7M7nJ/UJrovH7iYtAAA='; style-src 'sha256-s3KapfthACM0TXObc04Gtf1mewD/90mkUwh2pTJQN70='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PvGC3+LYmFiPag6teYlHZJVHNxZBosQNWzXTQ/eJi8g='; style-src 'sha256-rRYe7OdOf7iALIfBjwMWg10jBeNXOOz0OnyKW9cQkGw='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0e0e10">
@@ -17,18 +17,17 @@ iframe{display:block;width:100%;border:0;flex:1;min-height:0}
  position:fixed;inset:0;z-index:2;display:grid;place-items:center;
  isolation:isolate;overflow:clip
 }
-.curtain{
- --corner:clamp(30px,4.4vw,80px);
- position:absolute;inset:0 0 calc(-1 * var(--corner));z-index:-1;
- background:#0e0e10;corner-shape:superellipse(1.5);border-radius:0 0 var(--corner) var(--corner)
-}
-.line{width:clamp(192px,21vw,288px)}
+.curtain{position:absolute;inset:0;z-index:-1;background:#0e0e10}
+.line{position:relative;width:min(72vw,640px,165dvh)}
 .line picture,.line img{display:block}
-.line img{width:100%;height:auto;transform-origin:top left}
+.line img{width:100%;height:auto;transform-origin:center}
 @media(min-width:821px) and (max-width:980px){
- .line img{width:64px;height:64px;margin:auto}
+ .line img{width:min(140px,36dvh);height:auto;margin:auto}
 }
-.track{margin-top:24px;height:2px;overflow:hidden;background:#ffffff24;border-radius:2px}
+.track{
+ position:absolute;top:calc(100% + clamp(18px,3vh,32px));inset-inline:0;margin:auto;
+ width:min(80%,288px);height:2px;overflow:hidden;background:#ffffff24;border-radius:2px
+}
 .fill{
  height:100%;background:#fe1329;transform-origin:left;
  animation:loading 14s both
@@ -39,7 +38,7 @@ iframe{display:block;width:100%;border:0;flex:1;min-height:0}
  19%{transform:scaleX(.76);animation-timing-function:cubic-bezier(.2,.48,.28,1)}
  to{transform:scaleX(.96)}
 }
-#recovery,noscript{position:absolute;top:calc(50% + 80px);margin:0;text-align:center;padding:0 12px}
+#recovery,noscript{position:absolute;top:calc(50% + min(128px,30dvh));margin:0;text-align:center;padding:0 12px}
 #recovery a{display:block;color:white;text-underline-offset:4px;padding:12px}
 @media(prefers-reduced-motion:reduce){
  .track{display:none}
@@ -67,15 +66,6 @@ const recovery=document.getElementById('recovery')
 const logo=loader.querySelector('img')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 
-// Логотип мягко набирает скорость по дуге, затем тормозит у шапки.
-function logoPath(x,y,scale){
- return Array.from({length:61},(_,i)=>{
-  const t=i/60
-  const p=t*t*t*(10+t*(6*t-15))
-  const bend=p*(1-p)
-  return {transform:'translate('+(x*(p-.38*bend))+'px,'+(y*(p+.6*bend))+'px) scale('+(1+(scale-1)*(p+.7*bend))+')'}
- })
-}
 async function reveal(){
  const target=shop.contentDocument.querySelector('#store .store-brand img')
  const track=loader.querySelector('.track'),fill=track.firstElementChild
@@ -101,19 +91,22 @@ async function reveal(){
    await play(loader,[{opacity:1},{opacity:0}],{duration:220})
    return
   }
-  // Передаём логотип шапке только тогда, когда оба изображения совпали.
+  // Как в Бэсти, центр и масштаб меняются в одном темпе до позиции в шапке.
   const frame=shop.getBoundingClientRect()
-  const x=frame.left+to.left-from.left,y=frame.top+to.top-from.top
+  const x=frame.left+to.left+to.width/2-(from.left+from.width/2)
+  const y=frame.top+to.top+to.height/2-(from.top+from.height/2)
   const scale=to.width/from.width
   target.style.visibility='hidden'
   window.addEventListener('resize',finish)
   await Promise.all([
-   play(track,[{opacity:1},{opacity:0}],{duration:205,easing:'ease-out'}),
-   play(logo,logoPath(x,y,scale),{
-    delay:15,duration:990
-   }),
-   play(curtain,[{transform:'none'},{transform:'translateY(-100%)'}],{
-    delay:85,duration:960,easing:'cubic-bezier(.71,0,.16,1)'
+   play(track,[{opacity:1},{opacity:0}],{duration:180,easing:'ease-out'}),
+   play(logo,[
+    {transform:'translate3d(0,0,0) scale(1)'},
+    {transform:'translate3d('+x+'px,'+y+'px,0) scale('+scale+')'}
+   ],{delay:120,duration:1000,easing:'cubic-bezier(.7,0,.2,1)'}),
+   // Шторка Nobo стартует чуть позже, чтобы логотип успел уйти с её края.
+   play(curtain,[{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{
+    delay:240,duration:1000,easing:'cubic-bezier(.76,0,.24,1)'
    })
   ])
  }finally{
@@ -131,7 +124,7 @@ function openShop(){
  const route=path()
  const hash=route==='cart'?'':'#'+(Object.hasOwn(sections,route)?'catalog':route)
  if(!shop.hasAttribute('src')){
-  shop.src='store.html?v=team-3d-2'+hash
+  shop.src='store.html?v=reveal-1'+hash
   return
  }
  const win=shop.contentWindow
