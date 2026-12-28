@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wkEFdPsclNpH6QMO7scDkiS/lBKz6/uB2JQ+57LjJZc='; style-src 'sha256-s3KapfthACM0TXObc04Gtf1mewD/90mkUwh2pTJQN70='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3v7l4I+5ZYZ9sqLmAGIMERqO7M7nJ/UJrovH7iYtAAA='; style-src 'sha256-s3KapfthACM0TXObc04Gtf1mewD/90mkUwh2pTJQN70='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0e0e10">
@@ -131,7 +131,7 @@ function openShop(){
  const route=path()
  const hash=route==='cart'?'':'#'+(Object.hasOwn(sections,route)?'catalog':route)
  if(!shop.hasAttribute('src')){
-  shop.src='store.html?v=team-3d-1'+hash
+  shop.src='store.html?v=team-3d-2'+hash
   return
  }
  const win=shop.contentWindow
