@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bUdmvq2+rvhGZdpgzQ6Puxz15fmckau0bmZB8EJ7OK8='; style-src 'sha256-retQEzAednxoD+x6VprLu4MXnGhjyI+P8+V90xII0BM='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QxWVbgDJyP+5dlfrUVkmic2Le6T6I6PfzcFIWGQdNBI='; style-src 'sha256-CXdg81D5ZWfz0zmwJckD4RYmE0x7YRkkVR3kggSh7ro='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0e0e10">
@@ -31,11 +31,13 @@ iframe{display:block;width:100%;border:0;flex:1;min-height:0}
 .track{margin-top:24px;height:2px;overflow:hidden;background:#ffffff24;border-radius:2px}
 .fill{
  height:100%;background:#fe1329;transform-origin:left;
- animation:loading 16s cubic-bezier(.035,.68,.12,1) both
+ animation:loading 14s both
 }
 @keyframes loading{
- from{transform:scaleX(0)}
- to{transform:scaleX(.95)}
+ from{transform:scaleX(0);animation-timing-function:cubic-bezier(.32,0,.39,.86)}
+ 6%{transform:scaleX(.45);animation-timing-function:cubic-bezier(.3,.18,.28,.96)}
+ 19%{transform:scaleX(.76);animation-timing-function:cubic-bezier(.2,.48,.28,1)}
+ to{transform:scaleX(.96)}
 }
 #recovery,noscript{position:absolute;top:calc(50% + 80px);margin:0;text-align:center;padding:0 12px}
 #recovery a{display:block;color:white;text-underline-offset:4px;padding:12px}
@@ -65,6 +67,15 @@ const recovery=document.getElementById('recovery')
 const logo=loader.querySelector('img')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 
+// Логотип мягко набирает скорость по дуге, затем тормозит у шапки.
+function logoPath(x,y,scale){
+ return Array.from({length:61},(_,i)=>{
+  const t=i/60
+  const p=t*t*t*(10+t*(6*t-15))
+  const bend=p*(1-p)
+  return {transform:'translate('+(x*(p-.38*bend))+'px,'+(y*(p+.6*bend))+'px) scale('+(1+(scale-1)*(p+.7*bend))+')'}
+ })
+}
 async function reveal(){
  const target=shop.contentDocument.querySelector('#store .store-brand img')
  const track=loader.querySelector('.track'),fill=track.firstElementChild
@@ -82,7 +93,7 @@ async function reveal(){
   // До готовности витрины линия замедляется. Последний участок начинается с видимой точки.
   const progress=fill.getBoundingClientRect().width/track.getBoundingClientRect().width
   await play(fill,[{transform:'scaleX('+progress+')'},{transform:'scaleX(1)'}],{
-   duration:170+460*(1-progress),easing:'cubic-bezier(.27,.26,.23,1)'
+   duration:240+640*(1-progress),easing:'cubic-bezier(.32,.08,.28,1)'
   })
   if(reduced.matches)return
   const to=target?.getBoundingClientRect(),from=logo.getBoundingClientRect()
@@ -94,16 +105,15 @@ async function reveal(){
   const frame=shop.getBoundingClientRect()
   const x=frame.left+to.left-from.left,y=frame.top+to.top-from.top
   const scale=to.width/from.width
-  const end='translate('+x+'px,'+y+'px) scale('+scale+')'
   target.style.visibility='hidden'
   window.addEventListener('resize',finish)
   await Promise.all([
-   play(track,[{opacity:1},{opacity:0}],{delay:40,duration:135}),
-   play(logo,[{transform:'none'},{transform:end}],{
-    delay:85,duration:690,easing:'cubic-bezier(.62,0,.19,1)'
+   play(track,[{opacity:1},{opacity:0}],{duration:205,easing:'ease-out'}),
+   play(logo,logoPath(x,y,scale),{
+    delay:15,duration:990
    }),
    play(curtain,[{transform:'none'},{transform:'translateY(-100%)'}],{
-    delay:145,duration:780,easing:'cubic-bezier(.68,0,.23,1)'
+    delay:85,duration:960,easing:'cubic-bezier(.71,0,.16,1)'
    })
   ])
  }finally{
@@ -115,13 +125,13 @@ async function reveal(){
  }
 }
 const timeout=setTimeout(()=>{recovery.hidden=false},20000)
-const sections={offers:'.shop-offers',categories:'#shop-categories',quick:'.shop-tasks',benefits:'.shop-benefits',brands:'.shop-brands'}
+const sections={offers:'.shop-offers',categories:'#shop-categories',quick:'.shop-tasks',benefits:'.shop-benefits',brands:'.shop-brands',cars:'.car-links',about:'.shop-about',footer:'.store-footer'}
 const path=()=>location.hash.slice(1)||(location.hash?'cart':'catalog')
 function openShop(){
  const route=path()
  const hash=route==='cart'?'':'#'+(Object.hasOwn(sections,route)?'catalog':route)
  if(!shop.hasAttribute('src')){
-  shop.src='store.html?v=grid-1'+hash
+  shop.src='store.html?v=motion-2'+hash
   return
  }
  const win=shop.contentWindow
