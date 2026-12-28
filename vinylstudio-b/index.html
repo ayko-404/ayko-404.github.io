@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Er+v6ib/FsySYjAd3c4ATZA0bGz66Zjv+ZGDMKOCzy8='; style-src 'sha256-rRYe7OdOf7iALIfBjwMWg10jBeNXOOz0OnyKW9cQkGw='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Er+v6ib/FsySYjAd3c4ATZA0bGz66Zjv+ZGDMKOCzy8='; style-src 'sha256-+LepCU8deZx41v5mINpMkRp40ZelhV0s+ElegqsM94c='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0e0e10">
@@ -20,9 +20,9 @@ iframe{display:block;width:100%;border:0;flex:1;min-height:0}
 .curtain{position:absolute;inset:0;z-index:-1;background:#0e0e10}
 .line{position:relative;width:min(72vw,640px,165dvh)}
 .line picture,.line img{display:block}
-.line img{width:100%;height:auto;transform-origin:center}
+.line img{width:min(56vw,360px,100dvh);height:auto;margin-inline:auto;transform-origin:center}
 @media(min-width:821px) and (max-width:980px){
- .line img{width:min(140px,36dvh);height:auto;margin:auto}
+ .line img{width:min(92px,24dvh)}
 }
 .track{
  position:absolute;top:calc(100% + clamp(18px,3vh,32px));inset-inline:0;margin:auto;
