@@ -1,11 +1,11 @@
 const shop=document.querySelector('iframe')
-const sections={offers:'.shop-offers',categories:'#shop-categories',quick:'.shop-tasks'}
+const sections={offers:'.shop-offers',categories:'#shop-categories',quick:'.shop-tasks',benefits:'.shop-benefits',brands:'.shop-brands'}
 const path=()=>location.hash.slice(1)||(location.hash?'cart':'catalog')
 function openShop(){
  const route=path()
  const hash=route==='cart'?'':'#'+(Object.hasOwn(sections,route)?'catalog':route)
  if(!shop.hasAttribute('src')){
-  shop.src='store.html?v=stickers-1'+hash
+  shop.src='store.html?v=showcase-1'+hash
   return
  }
  const win=shop.contentWindow
