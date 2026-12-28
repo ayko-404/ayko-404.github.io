@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QxWVbgDJyP+5dlfrUVkmic2Le6T6I6PfzcFIWGQdNBI='; style-src 'sha256-CXdg81D5ZWfz0zmwJckD4RYmE0x7YRkkVR3kggSh7ro='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p95VvQN8YSEUVZiCJ1tFpFSv1CnoVkbIAFyADC3Zw7U='; style-src 'sha256-s3KapfthACM0TXObc04Gtf1mewD/90mkUwh2pTJQN70='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0e0e10">
@@ -20,7 +20,7 @@ iframe{display:block;width:100%;border:0;flex:1;min-height:0}
 .curtain{
  --corner:clamp(30px,4.4vw,80px);
  position:absolute;inset:0 0 calc(-1 * var(--corner));z-index:-1;
- background:#0e0e10;border-radius:0 0 var(--corner) var(--corner)
+ background:#0e0e10;corner-shape:superellipse(1.5);border-radius:0 0 var(--corner) var(--corner)
 }
 .line{width:clamp(192px,21vw,288px)}
 .line picture,.line img{display:block}
@@ -131,7 +131,7 @@ function openShop(){
  const route=path()
  const hash=route==='cart'?'':'#'+(Object.hasOwn(sections,route)?'catalog':route)
  if(!shop.hasAttribute('src')){
-  shop.src='store.html?v=motion-2'+hash
+  shop.src='store.html?v=ios-1'+hash
   return
  }
  const win=shop.contentWindow
