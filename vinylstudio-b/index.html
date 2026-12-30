@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LBI+iS+DI1VIn2ZoyyQZz0/kxlcJDomI8CxnHUGueWQ='; style-src 'sha256-+LepCU8deZx41v5mINpMkRp40ZelhV0s+ElegqsM94c='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jIKpPYwAs4YqesDrTEIjIq1tAWFT9doYDDkviefpQpc='; style-src 'sha256-+LepCU8deZx41v5mINpMkRp40ZelhV0s+ElegqsM94c='; frame-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0e0e10">
@@ -125,7 +125,7 @@ function openShop(){
  const hash=route==='cart'?'':'#'+(Object.hasOwn(sections,route)?'catalog':route)
  if(!shop.hasAttribute('src')){
   const preview=new URLSearchParams(location.search).get('wholesale')
-  shop.src='store.html?v=arrows-2'+(['1','2','3'].includes(preview)?'&wholesale='+preview:'')+hash
+  shop.src='store.html?v=phones-hover-1'+(['1','2','3'].includes(preview)?'&wholesale='+preview:'')+hash
   return
  }
  const win=shop.contentWindow
