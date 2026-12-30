@@ -9,7 +9,7 @@ function openShop(){
  }
  const hash=route==='cart'?'':'#'+(route==='offers'?'catalog':route)
  if(!shop.hasAttribute('src')){
-  shop.src='a.html'+hash
+  shop.src='a.html?v=wide-a1'+hash
   return
  }
  const win=shop.contentWindow
